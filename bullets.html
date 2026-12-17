@@ -29,13 +29,13 @@
 
   <div class="page-title">
     <h1 class="bullets">Bullets</h1>
-    <p>Learn poker by playing. Play real hands against AI opponents, then see which decisions were right, which cost you, and exactly why.</p>
+    <p>Chess.com, but for poker. An Elo rating, lessons, daily puzzles, ranks and online play, built so anyone from a first-timer to a regular can get better by playing.</p>
   </div>
   <div class="links"><a href="https://www.playbullets.com">playbullets.com ↗</a><span class="meta">React · TypeScript · Supabase · Capacitor · Vercel</span></div>
 
   <div class="stats">
     <div><strong>20,000+</strong><span>page views</span></div>
-    <div><strong>85,000+</strong><span>LinkedIn impressions</span></div>
+    <div><strong>85,000+</strong><span>social media impressions</span></div>
     <div><strong>55</strong><span>lessons</span></div>
     <div><strong>6</strong><span>AI opponent styles</span></div>
   </div>
@@ -43,13 +43,15 @@
   <section>
   <div class="sec"><h2>What it does</h2></div>
   <div class="prose">
-    <p>Most poker apps let you play. Bullets teaches you while you play: after every hand, each decision is graded with the equity and pot-odds math behind it, so you know what to do differently next time.</p>
+    <p>Chess players have had this for years: a rating that tracks how good you really are, lessons, a puzzle every day and someone to play at any hour. Poker hasn't. Most poker apps either just let you play or teach from a textbook. Bullets does both at once. You play real hands against AI bots, and after every hand each decision is graded with the equity and pot-odds math behind it, so you know what to do differently next time.</p>
+    <p>It works at every level. A beginner can start with the first lesson and easy bots, and a regular can climb the ranks and play friends online. Streaks, rank tiers and unlockable tables make getting better feel like a game.</p>
     <ul>
-      <li>Freeplay against six AI opponent styles, in Hold'em and Omaha</li>
-      <li>55 lessons with 30 playable scenarios, plus daily puzzles</li>
-      <li>Real-time online rooms, public matchmaking and friends with live presence</li>
-      <li>An Elo rating, rank ladder and leaderboards</li>
-      <li>Hand replays with every decision graded</li>
+      <li>Freeplay against six AI bot styles, in Hold'em and Omaha</li>
+      <li>A path of 55 lessons, with your weakest skills turned into practice spots</li>
+      <li>A daily puzzle with a streak</li>
+      <li>An Elo rating with placement hands, rank tiers and leaderboards</li>
+      <li>Real-time online rooms, matchmaking and friends with live presence</li>
+      <li>Hand reviews: a summary with your accuracy and a win-chance graph, then a step-through of every graded decision</li>
     </ul>
   </div>
   <div class="shots">
@@ -62,7 +64,8 @@
   <section>
   <div class="sec"><h2>How it's built</h2></div>
   <div class="prose">
-    <p>The hand-analysis engine grades each decision with Monte Carlo equity and pot-odds math. The app is React and TypeScript, with Supabase (Postgres, Auth and Realtime) running online rooms, matchmaking, friends and leaderboards. It ships to iOS with Capacitor and is deployed on Vercel.</p>
+    <p>I built all of it myself. The hand-analysis engine grades each decision with Monte Carlo equity and pot-odds math, adjusted for the stronger hands people actually bet with. The app is React and TypeScript, with Supabase (Postgres, Auth and Realtime) running online rooms, matchmaking, friends and leaderboards. It ships to iOS with Capacitor and is deployed on Vercel.</p>
+    <p>To tune the rating, I wrote a simulator that plays thousands of hands with the app's own engine, bots and grader. Six scripted play styles (one that follows the app's advice, a sloppy version of it, a player who only checks or folds, a maniac, a calling station and a random clicker) each played 2,000 hands, so I could see where each one's rating settles before real players ever touched it.</p>
   </div>
   </section>
 
@@ -71,24 +74,48 @@
   <article class="item">
     <div class="num">01</div>
     <div>
-      <div class="top"><h3>Rating only moves at four or more players</h3></div>
-      <p>Heads-up and three-handed hands don't change your rating, so it reflects real table play instead of easy spots.</p>
+      <div class="top"><h3>Grade the decision, not the result</h3></div>
+      <p>A hand you lost can still get a good grade, and chips won or lost don't touch your rating. A well-played hand that loses to a bad beat scores exactly like one that wins.</p>
     </div>
   </article>
 
   <article class="item">
     <div class="num">02</div>
     <div>
-      <div class="top"><h3>No odds display during live hands</h3></div>
-      <p>Freeplay and online tables don't show live equity. You make the call on your own, and the math comes after the hand, in the review.</p>
+      <div class="top"><h3>An Elo rating that settles instead of climbing</h3></div>
+      <p>The first version averaged your recent grades, so anyone who kept playing kept going up, and folding every hand farmed rating forever. Now each hand is scored against what your rating predicts, like Elo in chess. Play better than your rating and you go up, worse and you go down, so it settles at your real level. In the simulator, following the advice settles highest and random play sinks to zero.</p>
     </div>
   </article>
 
   <article class="item">
     <div class="num">03</div>
     <div>
-      <div class="top"><h3>Grade the decision, not the result</h3></div>
-      <p>A hand you lost can still get a good grade. The feedback is about whether each move was right given what you knew, not how the cards fell.</p>
+      <div class="top"><h3>Mistakes cost what was at risk</h3></div>
+      <p>Rating moves in proportion to the chips at stake. A slightly loose small call costs a point or two, and a big-pot blunder costs up to 35. A hand with only correct decisions never loses rating, and a hand with a mistake never gains any.</p>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="num">04</div>
+    <div>
+      <div class="top"><h3>The advice and the grade use one rule</h3></div>
+      <p>At first the app could recommend a call and then grade that same call as a mistake, because the two used different math. Now they share one rule. Spots within 3% of the pot odds count as good either way, and each grade runs 1,000 simulated run-outs so close plays don't flip between grades.</p>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="num">05</div>
+    <div>
+      <div class="top"><h3>Rating only moves at four or more players</h3></div>
+      <p>Heads-up and three-handed hands don't change your rating, so it reflects real table play instead of easy spots.</p>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="num">06</div>
+    <div>
+      <div class="top"><h3>No odds display during live hands</h3></div>
+      <p>Freeplay and online tables don't show live equity. You make the call on your own, and the math comes after the hand, in the review.</p>
     </div>
   </article>
 
