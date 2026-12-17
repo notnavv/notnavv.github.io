@@ -1,4 +1,3 @@
-const replay = document.querySelector('header button')
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
 const introParts = document.querySelectorAll('.wrap > :not(.hero), .hero > :not(h1)')
 const heading = document.querySelector('.hero h1')
@@ -104,28 +103,14 @@ function playIntro() {
   type(start)
 }
 
-replay.onclick = () => {
-  history.replaceState(null, '', location.pathname + location.search)
-  window.scrollTo({ top: 0, behavior: 'instant' })
-  playIntro()
-}
-
 for (const event of ['wheel', 'touchstart', 'keydown', 'pointerdown', 'resize']) {
   window.addEventListener(event, finishIntro, { passive: true })
 }
-replay.hidden = reducedMotion.matches
-reducedMotion.onchange = () => {
-  finishIntro()
-  replay.hidden = reducedMotion.matches
-}
+reducedMotion.onchange = finishIntro
 
-if (!location.hash && !scrollY && !reducedMotion.matches) {
-  try {
-    if (!sessionStorage.getItem('selectionIntro')) {
-      sessionStorage.setItem('selectionIntro', 'seen')
-      playIntro()
-    }
-  } catch {
-    playIntro()
-  }
+// Play on every page load. A link to a section (#work) skips it.
+if (!location.hash && !reducedMotion.matches) {
+  history.scrollRestoration = 'manual'
+  window.scrollTo({ top: 0, behavior: 'instant' })
+  playIntro()
 }

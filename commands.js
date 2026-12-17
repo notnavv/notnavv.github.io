@@ -21,8 +21,7 @@ const commands=[
  ['Copy email',async()=>{
    try{await navigator.clipboard.writeText('adharia9@ucla.edu');message.textContent='✓ Email copied'}
    catch{message.textContent='adharia9@ucla.edu'}
- }],
- ...(home&&!document.querySelector('header button').hidden?[['Replay intro',()=>{menu.close();document.querySelector('header button').click()}]]:[])
+ }]
 ]
 let selected=0
 function select(n){
