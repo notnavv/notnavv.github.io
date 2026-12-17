@@ -1,0 +1,49 @@
+.interests{padding:clamp(34px,6vw,65px) 0}
+.interests h1{font-size:clamp(38px,6vw,58px);margin:0 0 10px}
+article small{font:12px/1.6 var(--mono);color:var(--accent)}
+.collection{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 28px;margin-top:20px}
+.collection article{text-align:center;min-height:285px}
+.scene{display:block;width:100%;height:auto;background:none;border:0;border-radius:0;padding:0;color:inherit;touch-action:manipulation}
+.scene svg{display:block;width:100%;max-height:195px;overflow:visible;stroke-linecap:round;stroke-linejoin:round}
+.scene text{font:bold 13px var(--mono);text-anchor:middle}
+.collection h2{font-size:20px;letter-spacing:-.04em}
+.collection output:not([hidden]){display:grid;gap:3px;font-size:14px;color:var(--muted);margin:5px auto 0;max-width:29ch}
+.collection small{text-transform:uppercase;letter-spacing:.09em;font-size:10px}
+#sports output span{line-height:1.4}
+@media(max-width:820px){.collection{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:530px){.collection{gap:14px 10px}.collection article{min-height:218px}.collection h2{font-size:17px}.collection output:not([hidden]){font-size:13px}}
+@media(prefers-reduced-motion:no-preference){
+ .scene svg{transition:transform .2s}
+ .scene:is(:hover,:focus-visible) svg{transform:translateY(-4px)}
+ .collection output:not([hidden]){animation:pop .3s ease-out}
+ .playing .disc{animation:spin 3.5s linear infinite;transform-origin:144px 88px}
+ @keyframes spin{to{transform:rotate(360deg)}}
+ .playing .needle{transform:rotate(17deg)}
+ .needle{transform-origin:231px 45px;transition:transform .45s}
+ .playing .lid{transform:translateY(-21px) rotate(-19deg)}
+ .lid{transform-origin:96px 91px;transition:transform .45s}
+ .playing .stars{animation:spark .8s .25s both;transform-origin:150px 85px}
+ @keyframes spark{from{opacity:0;transform:scale(.3)}50%{opacity:1}to{opacity:.85;transform:scale(1.12)}}
+ .swoosh{transition:fill .5s}
+}
+.playing .swoosh{fill:#ffd44a}
+.stars{opacity:0}
+.playing .stars{opacity:1}
+
+.playing .shell{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ .playing .shell{animation:burst .55s both;transform-origin:150px 90px}
+ @keyframes burst{0%{opacity:1}35%{transform:scale(.87);opacity:1}65%{opacity:1;filter:brightness(2)}100%{opacity:0;transform:scale(1.32);filter:brightness(4)}}
+}
+#sports>small{font-size:9px;letter-spacing:0}
+.gengar{opacity:0;transform-origin:150px 146px}
+.playing .gengar{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .playing .gengar{animation:gengar-pop .52s .5s both}
+ @keyframes gengar-pop{
+  0%{opacity:0;transform:translateY(-40px) scale(.12);filter:brightness(3)}
+  60%{opacity:1;transform:translateY(-7px) scale(1.08)}
+  82%{transform:scale(1.03,.95)}
+  100%{opacity:1;transform:none;filter:brightness(1)}
+ }
+}

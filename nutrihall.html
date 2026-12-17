@@ -10,20 +10,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=rigbar">
-<link rel="stylesheet" href="interactions.css?v=intro">
-<script defer src="commands.js?v=intro"></script>
-<script defer src="intros.js?v=1"></script>
+<link rel="stylesheet" href="interactions.css?v=ball">
+<script defer src="commands.js?v=ball"></script>
+<script defer src="intros.js?v=count2"></script>
+<style media="(prefers-reduced-motion:no-preference)">@view-transition{navigation:auto}</style>
 </head>
 <body data-intro="nutrihall">
 <div class="wrap">
 
   <header>
     <a class="name" href="index.html">Aarnav Dharia</a>
-    <nav>
+    <nav><details class="destinations"><summary>Explore</summary><div><a href="experience.html"><small>01</small>Experience</a><a href="projects.html"><small>02</small>Projects</a><a href="playground.html"><small>03</small>Playground</a><a href="extracurriculars.html"><small>04</small>Extracurriculars</a></div></details>
       <a href="index.html">Home</a>
-      <a href="now.html">Now</a>
-      <a href="writing.html">Writing</a>
       <a href="resume.html">Resume</a>
+      <a href="interests.html" class="outside" aria-label="Outside of work — Interests"><img src="images/outside.svg?v=2" width="22" height="22" alt=""><span aria-hidden="true">Outside of work</span></a>
     </nav>
   </header>
 
@@ -95,7 +95,7 @@
 
   </section>
 
-  <a class="back" href="index.html">← all projects</a>
+  <a class="back" href="projects.html">← all projects</a>
 
   <footer>
     <a href="mailto:adharia9@ucla.edu">adharia9@ucla.edu</a>

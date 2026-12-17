@@ -86,10 +86,10 @@ section:has(.item:is(:hover,:focus-within)) .sec::after{
 }
 .section-group>.sec{cursor:pointer;list-style:none}
 .section-group>.sec::-webkit-details-marker{display:none}
-.section-group>.sec:hover h2{color:var(--accent)}
-.section-group>.sec h2::after{content:"";position:absolute;right:6px;top:10px;width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
-.section-group[open]>.sec h2::after{transform:rotate(225deg);top:15px}
+.section-group>.sec:hover h1{color:var(--accent)}
+.section-group>.sec h1::after{content:"";position:absolute;right:6px;top:10px;width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.section-group[open]>.sec h1::after{transform:rotate(225deg);top:15px}
 section:has(>.section-group:not([open])){margin-bottom:20px}
 @media(prefers-reduced-motion:no-preference){
- .section-group>.sec h2::after{transition:transform .16s}
+ .section-group>.sec h1::after{transition:transform .16s}
 }

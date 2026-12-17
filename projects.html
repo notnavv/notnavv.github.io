@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Aarnav Dharia</title>
+<meta name="description" content="Aarnav Dharia — Statistics and Data Science at UCLA. Projects, interests and activities.">
+<meta name="theme-color" content="#2a2929">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="desktop.css?v=destination">
+
+<link rel="stylesheet" href="interactions.css?v=audio">
+<script defer src="commands.js?v=ball"></script>
+<style media="(prefers-reduced-motion:no-preference)">@view-transition{navigation:auto}</style>
+</head>
+<body class="directory">
+<div class="wrap">
+
+  <header>
+    <a class="name" href="index.html">Aarnav Dharia</a>
+    <nav><details class="destinations"><summary>Projects</summary><div><a href="experience.html"><small>01</small>Experience</a><a href="projects.html"><small>02</small>Projects</a><a href="playground.html"><small>03</small>Playground</a><a href="extracurriculars.html"><small>04</small>Extracurriculars</a></div></details>
+      <a href="resume.html">Resume</a>
+      <a href="interests.html" class="outside" aria-label="Outside of work — Interests"><img src="images/outside.svg?v=2" width="22" height="22" alt=""><span aria-hidden="true">Outside of work</span></a>
+    </nav>
+  </header>
+
+<section id="work">
+  <details class="section-group" open>
+    <summary class="sec"><h1>Projects</h1><span>06</span></summary><p class="preface">Most of what’s here started as a question I wanted answered. What song sounds like this one? What’s for dinner in the dining hall? What makes a Short take off?</p>
+
+  <article id="project-1" class="item">
+    <div class="preview"><img src="images/nutrihall.png" alt=""></div>
+    <div class="num">01</div>
+    <div>
+      <div class="top"><h3 class="nutrihall"><a href="nutrihall.html">NutriHall</a></h3><span class="meta"><span class="status live">App Store</span> · Flutter · FastAPI · Firebase</span></div>
+      <p>Track your calories and macros, set from your activity level, height and weight, and fitted directly to your campus dining hall. Instead of just listing what's being served, NutriHall recommends the dishes and portion sizes that hit what you have left today, across 36 universities, with meal logging, streaks and crowd-sourced wait times. I built all of it solo: the Flutter and Firebase app, a FastAPI backend that reverse-engineers six dining platforms' undocumented APIs, and a BigQuery dashboard for retention and funnels. 650+ downloads and 530+ users so far.</p>
+      <div class="links"><a href="nutrihall.html">how I built it →</a><a href="https://apps.apple.com/ng/app/nutrihall/id6760919610">App Store ↗</a></div>
+    </div>
+  </article>
+
+  <article id="project-2" class="item">
+    <div class="preview"><img src="images/bullets.jpg" alt=""></div>
+    <div class="num">02</div>
+    <div>
+      <div class="top"><h3 class="bullets"><a href="bullets.html">Bullets</a></h3><span class="meta"><span class="status live">Live</span> · React · TypeScript · Supabase</span></div>
+      <p>Chess.com, but for poker: an Elo rating, lessons, daily puzzles, ranked tiers and online rooms with friends. It works at every level. Beginners learn the basics against AI bots with six playing styles, and every decision anyone makes is graded with the equity and pot-odds math behind it. Streaks, ranks and unlockable tables make getting better feel like a game. 20,000+ page views so far.</p>
+      <div class="links"><a href="bullets.html">how I built it →</a><a href="https://www.playbullets.com">playbullets.com ↗</a></div>
+    </div>
+  </article>
+
+  <article id="project-3" class="item">
+    <div class="preview"><img src="images/soundspy.png" alt=""></div>
+    <div class="num">03</div>
+    <div>
+      <div class="top"><h3 class="soundspy"><a href="soundspy.html">SoundSpy</a></h3><span class="meta"><span class="status live">Live</span> · React · TypeScript · Audio DSP · Vercel</span></div>
+      <p>Search any song and get ten that actually sound like it. Instead of copying what other listeners play, it downloads the preview clips and measures tempo, timbre, energy and key itself. Sound Radio chains sound-alike songs endlessly, and Blend finds songs that sit between two others.</p>
+      <div class="links"><a href="soundspy.html">how I built it →</a><a href="https://soundspy.vercel.app/">soundspy.vercel.app ↗</a></div>
+    </div>
+  </article>
+
+  <details class="item club" id="artificial">
+    <summary><span class="num">04</span><span class="club-title">Art.Ificial</span><span class="meta">2 projects</span></summary>
+    <div class="subtree">
+  <article id="project-5" class="item">
+    <div class="num">01</div>
+    <div>
+      <div class="top"><h3>Tinder for Food</h3><span class="meta"><span class="status live">Completed</span> · React · FastAPI · Supabase · Python</span></div>
+      <p>Swipe on UCLA dining hall dishes to teach the app what you like. It uses your likes and dislikes to rank dishes on the current menu by how closely they match your taste.</p>
+      <div class="links"><a href="https://tinderswipes.vercel.app/">tinderswipes.vercel.app ↗</a><a href="https://github.com/notnavv/Tinder-for-Food">source ↗</a></div>
+    </div>
+  </article>
+
+  <article id="project-7" class="item">
+    <div class="num">02</div>
+    <div>
+      <div class="top"><h3>What Makes Short-Form Content Go Viral</h3><span class="meta"><span class="status live">Live</span> · Python · pandas · YouTube Data API</span></div>
+      <p>An 8-person analysis of 48,000+ YouTube Shorts and TikToks, turned into a live tool: paste any Short and it scores it against what we found, and tells you why.</p>
+      <div class="links"><a href="https://notnavv.github.io/Projects-Spring-2026/">notnavv.github.io/Projects-Spring-2026 ↗</a><a href="https://github.com/notnavv/Projects-Spring-2026">source ↗</a></div>
+    </div>
+  </article>
+    </div>
+  </details>
+
+  <article id="project-6" class="item">
+    <div class="num">05</div>
+    <div>
+      <div class="top"><h3>Outfit Generator</h3><span class="meta"><span class="status">via NSDC @ UCLA</span> · Python · Co-occurrence modeling</span></div>
+      <p>Give it one clothing item and it builds a full outfit around it, using patterns from 94,000 items in the Polyvore dataset. 87.2% top-5 accuracy, and it works without relying on color, so it's usable for colorblind people.</p>
+    </div>
+  </article>
+
+    </details>
+  </section>
+  <footer id="contact">
+    <a href="mailto:adharia9@ucla.edu">adharia9@ucla.edu</a>
+    <a href="https://github.com/notnavv">GitHub</a>
+    <a href="https://www.linkedin.com/in/aarnavdharia">LinkedIn</a>
+  </footer>
+
+</div>
+</body>
+</html>

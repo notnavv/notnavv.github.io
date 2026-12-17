@@ -83,27 +83,19 @@ const intros = {
     rest().forEach((el, i) => play(el, [{ opacity: 0, translate: '24px 0' }, { opacity: 1, translate: '0 0' }], typed + 180 + i * 120, 500))
   },
 
-  // Resume: a print head runs down the page and each block is printed as it passes.
+  // Settle the title into its natural spacing while the copy stays readable.
   resume() {
-    const blocks = [document.querySelector('.page-title'), ...$('.wrap > section > .sec, .wrap > section > dl, .wrap > section > .item, .wrap > footer')]
-    const head = document.createElement('div')
-    head.className = 'intro-printhead'
-    head.ariaHidden = 'true'
-    document.body.append(head)
-    cleanups.push(() => head.remove())
-    const step = 150
-    const visible = blocks.filter(b => b.getBoundingClientRect().top < innerHeight)
-    const total = visible.length * step + 200
-    play(head, [{ top: '0px', opacity: 1 }, { top: innerHeight + 'px', opacity: 1 }], 0, total, 'linear')
-    play(head, [{ opacity: 1 }, { opacity: 0 }], total, 200).onfinish = () => head.remove()
-    blocks.forEach((b, i) => {
-      const t = b.getBoundingClientRect().top
-      const delay = t < innerHeight ? Math.max(0, (t / innerHeight) * total - 60) : total + (i - visible.length) * 60
-      play(b, [
-        { clipPath: 'inset(0 0 100% 0)', opacity: .3 },
-        { clipPath: 'inset(0 0 0% 0)', opacity: 1 }
-      ], delay, 380, 'linear')
-    })
+    const title = document.querySelector('.page-title h1')
+    if (title) {
+      const tracking = parseFloat(getComputedStyle(title).letterSpacing) || 0
+      play(title, [
+        { letterSpacing: (tracking + 1.5) + 'px', opacity: .76 },
+        { letterSpacing: tracking + 'px', opacity: 1 }
+      ], 0, 420)
+    }
+    $('.page-title p, .wrap > section, .wrap > footer').forEach(el =>
+      play(el, [{ opacity: .74 }, { opacity: 1 }], 0, 320)
+    )
   },
 
   // NutriHall: the numbers count up and the screenshots slide up like phones.
@@ -123,24 +115,14 @@ const intros = {
     ], 700 + j * 140, 640, 'cubic-bezier(.2,1.2,.4,1)'))
   },
 
-  // Bullets: the stat tiles are dealt onto the table like cards.
-  bullets() {
-    $('.page-title p, .page-title + .links').forEach((el, i) => play(el, rise, i * 90))
-    $('.stats div').forEach((card, i) => {
-      const from = card.closest('.stats').getBoundingClientRect()
-      const box = card.getBoundingClientRect()
-      const dx = from.right - box.left - box.width / 2
-      play(card, [
-        { opacity: 0, translate: `${dx}px -120px`, rotate: '18deg' },
-        { opacity: 1, offset: .25 },
-        { opacity: 1, translate: '0 0', rotate: '0deg' }
-      ], 200 + i * 150, 560, 'cubic-bezier(.2,.9,.3,1.1)')
-    })
-    let i = 0
-    for (const el of rest().filter(el => !el.matches('.links'))) {
-      play(el, rise, 200 + $('.stats div').length * 150 + 150 + i++ * 110)
-    }
-  }
+  bullets: statsIntro,
+  soundspy: statsIntro
+}
+
+function statsIntro() {
+  $('.page-title p, .page-title + .links').forEach((el, i) => play(el, rise, i * 90))
+  $('.stats strong').forEach((number, i) => countUp(number, 80 + i * 75, 1050))
+  rest().filter(el => !el.matches('.links')).forEach((el, i) => play(el, rise, 300 + i * 80))
 }
 
 function countUp(el, delay, duration) {
