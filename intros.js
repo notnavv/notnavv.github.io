@@ -106,7 +106,7 @@ const intros = {
     })
   },
 
-  // NutriHall: the numbers count up and the screenshots slide up like phones.
+  // NutriHall and Bullets: the numbers count up and the screenshots slide up like phones.
   nutrihall() {
     $('.page-title p, .page-title + .links').forEach((el, i) => play(el, rise, i * 90))
     $('.stats div').forEach((box, i) => {
@@ -121,26 +121,8 @@ const intros = {
       { opacity: 0, translate: '0 60px', rotate: (j - 1) * 4 + 'deg' },
       { opacity: 1, translate: '0 0', rotate: '0deg' }
     ], 700 + j * 140, 640, 'cubic-bezier(.2,1.2,.4,1)'))
-  },
-
-  // Bullets: the stat tiles are dealt onto the table like cards.
-  bullets() {
-    $('.page-title p, .page-title + .links').forEach((el, i) => play(el, rise, i * 90))
-    $('.stats div').forEach((card, i) => {
-      const from = card.closest('.stats').getBoundingClientRect()
-      const box = card.getBoundingClientRect()
-      const dx = from.right - box.left - box.width / 2
-      play(card, [
-        { opacity: 0, translate: `${dx}px -120px`, rotate: '18deg' },
-        { opacity: 1, offset: .25 },
-        { opacity: 1, translate: '0 0', rotate: '0deg' }
-      ], 200 + i * 150, 560, 'cubic-bezier(.2,.9,.3,1.1)')
-    })
-    let i = 0
-    for (const el of rest().filter(el => !el.matches('.links'))) {
-      play(el, rise, 200 + $('.stats div').length * 150 + 150 + i++ * 110)
-    }
   }
+
 }
 
 function countUp(el, delay, duration) {
@@ -162,6 +144,8 @@ function countUp(el, delay, duration) {
   frame = requestAnimationFrame(tick)
   cleanups.push(() => { cancelAnimationFrame(frame); el.textContent = final })
 }
+
+intros.bullets = intros.nutrihall
 
 if (intros[page] && !still && !location.hash) {
   history.scrollRestoration = 'manual'
