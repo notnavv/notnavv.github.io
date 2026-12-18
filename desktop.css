@@ -46,7 +46,7 @@ button{width:27px;height:27px;padding:0}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}}
 
-::highlight(pending-text){color:transparent}
+h1 .typing-letter{display:inline;color:inherit}
 .writer{position:fixed;transform:translateY(-100%);width:2px;background:var(--accent);color:var(--accent);pointer-events:none;z-index:6}
 .writer svg{position:absolute;top:calc(100% - 2px);left:0;width:18px}
 
@@ -82,7 +82,6 @@ section:has(.item:is(:hover,:focus-within)) .sec::after{
 @supports (background-clip:text) {
   body:not(:has(.writer)) h1 span{width:fit-content;background:var(--stage);background-clip:text;color:transparent}
   h1 span::selection{background:var(--accent);color:var(--on-accent)}
-  h1 span::highlight(pending-text){background-color:var(--bg)}
 }
 .section-group>.sec{cursor:pointer;list-style:none}
 .section-group>.sec::-webkit-details-marker{display:none}

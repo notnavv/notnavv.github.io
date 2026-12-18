@@ -12,12 +12,13 @@ selection.innerHTML = '<div class="marquee"></div><div class="selector">' + agen
 const [box, cursor] = selection.children
 let fades = []
 let frame
+let restoreHeadline
 
 function finishIntro() {
   cancelAnimationFrame(frame)
   selection.remove()
   agent.remove()
-  CSS.highlights?.delete('pending-text')
+  restoreHeadline?.()
   fades.forEach(animation => animation.cancel())
   fades = []
 }
@@ -25,7 +26,7 @@ function finishIntro() {
 function playIntro() {
   finishIntro()
   if (reducedMotion.matches) return
-  const duration = window.Highlight ? 1650 : 0
+  const duration = 1650
   document.body.append(selection)
   const drag = duration + 1000
   const click = drag + 840
@@ -63,37 +64,44 @@ function playIntro() {
       { opacity: 1, translate: '0 0', scale: 1 }
     ], click, 320, 'ease-out')
   }
-  if (!duration) return
-
-  // Mask the suffix so the headline keeps its final line breaks while typing.
-  const tail = document.createRange()
-  tail.selectNodeContents(heading)
-  CSS.highlights.set('pending-text', new Highlight(tail))
-  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT)
+  // Keep every letter in the layout so mobile line breaks stay fixed.
+  const original = [...heading.childNodes]
   const letters = []
-  while (walker.nextNode()) {
-    const node = walker.currentNode
-    for (let i = 0; i < node.length; i++) {
-      if (node.data[i].trim()) letters.push([node, i])
-    }
+  const copy = heading.cloneNode(true)
+  const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT)
+  const nodes = []
+  while (walker.nextNode()) nodes.push(walker.currentNode)
+  for (const node of nodes) {
+    node.replaceWith(...Array.from(node.data, char => {
+      if (!char.trim()) return char
+      const letter = document.createElement('span')
+      letter.className = 'typing-letter'
+      letter.textContent = char
+      letter.style.opacity = '0'
+      letters.push(letter)
+      return letter
+    }))
   }
-  const glyph = document.createRange()
+  heading.replaceChildren(...copy.childNodes)
+  restoreHeadline = () => {
+    heading.replaceChildren(...original)
+    restoreHeadline = null
+  }
+  let revealed = 0
   const start = performance.now()
   document.body.append(agent)
   function type(now) {
     const progress = Math.max(0, Math.min(1, (now - start) / duration))
-    const [node, offset] = letters[Math.floor(progress * (letters.length - 1))]
-    tail.setStart(node, offset + 1)
-    glyph.setStart(node, offset)
-    glyph.setEnd(node, offset + 1)
-    const rect = glyph.getBoundingClientRect()
+    const index = Math.floor(progress * (letters.length - 1))
+    while (revealed <= index) letters[revealed++].style.opacity = '1'
+    const rect = letters[index].getBoundingClientRect()
     agent.style.left = (rect.right + 2) + 'px'
     agent.style.top = (rect.bottom - rect.height * .17) + 'px'
     agent.style.height = rect.height * .68 + 'px'
     if (progress < 1) {
       frame = requestAnimationFrame(type)
     } else {
-      CSS.highlights.delete('pending-text')
+      restoreHeadline()
       const blink = agent.animate([{opacity:1},{opacity:.15},{opacity:1},{opacity:1},{opacity:0}],
         {duration:700, easing:'ease-in-out', fill:'forwards'})
       fades.push(blink)
